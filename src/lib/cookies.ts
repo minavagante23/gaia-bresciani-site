@@ -42,6 +42,26 @@ export function setConsent(consent: CookieConsent) {
   document.cookie = `${COOKIE_NAME}=${value}; path=/; max-age=${MAX_AGE}; SameSite=Lax${secure}`;
 }
 
+/** Elimina cookie Google Analytics residui (path=/ e host corrente). */
+export function clearAnalyticsCookies() {
+  if (typeof document === 'undefined' || typeof location === 'undefined') return;
+
+  const names = document.cookie
+    .split(';')
+    .map((c) => c.trim().split('=')[0])
+    .filter((name) => name === '_ga' || name.startsWith('_ga_') || name === '_gid' || name === '_gat');
+
+  const host = location.hostname;
+  const domains = [undefined, host, `.${host}`, host.replace(/^www\./, ''), `.${host.replace(/^www\./, '')}`];
+
+  for (const name of names) {
+    for (const domain of domains) {
+      const domainPart = domain ? `; domain=${domain}` : '';
+      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domainPart}`;
+    }
+  }
+}
+
 export function hasFunctionalConsent(): boolean {
   return getConsent()?.functional === true;
 }

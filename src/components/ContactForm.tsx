@@ -165,6 +165,7 @@ export default function ContactForm() {
             onChange={handleChange}
             onBlur={() => handleBlur('name')}
             autoComplete="name"
+            required
             className={fieldClass('name')}
           />
           {errors.name && touched.has('name') && (
@@ -184,6 +185,7 @@ export default function ContactForm() {
             onChange={handleChange}
             onBlur={() => handleBlur('email')}
             autoComplete="email"
+            required
             className={fieldClass('email')}
           />
           {errors.email && touched.has('email') && (
@@ -219,6 +221,7 @@ export default function ContactForm() {
             value={data.preferred_office}
             onChange={handleChange}
             onBlur={() => handleBlur('preferred_office')}
+            required
             className={fieldClass('preferred_office')}
           >
             <option value="">Seleziona una sede</option>
@@ -272,7 +275,9 @@ export default function ContactForm() {
             Messaggio *
           </label>
           <p className="text-xs text-primary/45 mb-2">
-            Se vuoi, puoi indicare anche da quale zona arrivi e se preferisci un appuntamento a Credaro.
+            Indica zona, fascia oraria e una riga su cosa cerchi. Ti chiediamo di{' '}
+            <strong className="font-medium text-primary/55">non scrivere dettagli clinici o informazioni sanitarie sensibili</strong>{' '}
+            in questo modulo: li approfondiremo in seduta, in uno spazio protetto.
           </p>
           <textarea
           id="message"
@@ -281,6 +286,7 @@ export default function ContactForm() {
           onChange={handleChange}
           onBlur={() => handleBlur('message')}
           rows={5}
+          required
           className={fieldClass('message')}
         />
         {errors.message && touched.has('message') && (
@@ -296,13 +302,16 @@ export default function ContactForm() {
           checked={data.privacy}
           onChange={handleChange}
           onBlur={() => handleBlur('privacy')}
+          required
+          aria-required="true"
           className="mt-1 h-5 w-5 shrink-0 rounded border-primary/20 text-accent-deep focus:ring-accent/30"
         />
         <span className="text-sm text-primary/60 leading-relaxed">
           Ho letto e accetto la{' '}
-          <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" title={linkTitle('/privacy-policy')} className="link-inline">
+          <a href="/privacy-policy/" target="_blank" rel="noopener noreferrer" title={linkTitle('/privacy-policy')} className="link-inline">
             Privacy Policy
-          </a>
+          </a>{' '}
+          *
         </span>
       </label>
       {errors.privacy && touched.has('privacy') && (

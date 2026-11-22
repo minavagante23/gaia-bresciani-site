@@ -20,7 +20,7 @@ export default function CookiePolicyPage() {
       <section className="section-container pb-20">
         <div className="max-w-3xl mx-auto">
           <div className="space-y-8 text-sm sm:text-base leading-relaxed text-primary/75">
-            <p className="body-md italic">Ultimo aggiornamento: 12 settembre 2026</p>
+            <p className="body-md italic">Ultimo aggiornamento: 22 novembre 2026</p>
 
             <div>
               <h2 className="heading-md mb-3">Titolare del trattamento</h2>
@@ -133,8 +133,10 @@ export default function CookiePolicyPage() {
               </h3>
               <p className="body-md mb-3">
                 Consentono di misurare in forma aggregata come viene utilizzato il sito
-                (pagine visitate, percorsi di navigazione). Vengono installati solo dopo
-                il consenso espresso tramite il banner. L&apos;indirizzo IP &egrave; anonimizzato.
+                (pagine visitate, percorsi di navigazione). Lo script di Google Analytics
+                viene caricato <strong>solo dopo</strong> il consenso espresso tramite il banner;
+                prima del consenso non viene contattato googletagmanager.com per Analytics.
+                L&apos;indirizzo IP &egrave; anonimizzato.
               </p>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm border border-primary/10 rounded-lg overflow-hidden">
@@ -219,9 +221,16 @@ export default function CookiePolicyPage() {
                 dalla data di espressione, come raccomandato dal Garante Privacy.
                 Trascorso questo periodo, il banner verr&agrave; ripresentato.
               </p>
-              <p className="body-md">
+              <p className="body-md mb-3">
                 L&apos;utente pu&ograve; <strong>revocare o modificare il consenso in qualsiasi momento</strong> tramite
                 il link &ldquo;Gestisci cookie&rdquo; presente nel footer di ogni pagina del sito.
+              </p>
+              <p className="body-md">
+                Se revocchi i cookie analitici (o scegli &ldquo;Rifiuta non necessari&rdquo;),
+                il sito rimuove per quanto tecnicamente possibile i cookie Google Analytics
+                (<code className="text-xs bg-primary/[0.04] px-1.5 py-0.5 rounded">_ga</code>,{' '}
+                <code className="text-xs bg-primary/[0.04] px-1.5 py-0.5 rounded">_ga_*</code>)
+                e non ricarica lo script di misurazione finch&eacute; non presti di nuovo il consenso.
               </p>
             </div>
 

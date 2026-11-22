@@ -8,7 +8,7 @@ export default function GoogleAnalytics() {
   useEffect(() => {
     const sync = () => {
       if (hasAnalyticsConsent()) {
-        loadGoogleAnalytics();
+        void loadGoogleAnalytics();
       } else {
         disableGoogleAnalytics();
       }

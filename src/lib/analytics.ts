@@ -1,4 +1,4 @@
-/** Google Analytics 4 — tag in pagina, cookie solo dopo consenso analitici */
+/** Google Analytics 4 — lo script Google si carica solo dopo consenso analitici */
 
 export const GA_MEASUREMENT_ID = 'G-CE4E4BH1CY';
 
@@ -7,23 +7,85 @@ declare global {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
     __gaPageviewSent?: boolean;
+    __gaScriptLoading?: boolean;
   }
 }
 
-/** Snippet in <head>: Consent Mode denied, pageview solo se il consenso è già salvato. */
-export const GTAG_INIT_SCRIPT =
-  `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;(function(){var g=false;try{var m=document.cookie.match(/(?:^|; )cookie_consent=([^;]*)/);if(m){var c=JSON.parse(decodeURIComponent(m[1]));g=c&&c.analytics===true;}}catch(e){}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:g?'granted':'denied',wait_for_update:500});gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}',{anonymize_ip:true,send_page_view:g});if(g)window.__gaPageviewSent=true;})();`;
-
-export function loadGoogleAnalytics() {
-  if (typeof window === 'undefined' || !window.gtag) return;
-
-  window.gtag('consent', 'update', { analytics_storage: 'granted' });
-  if (window.__gaPageviewSent) return;
-  window.__gaPageviewSent = true;
-  window.gtag('event', 'page_view', { send_to: GA_MEASUREMENT_ID });
+function ensureGtagStub() {
+  if (typeof window === 'undefined') return;
+  window.dataLayer = window.dataLayer || [];
+  if (!window.gtag) {
+    window.gtag = function gtag(...args: unknown[]) {
+      window.dataLayer?.push(args);
+    };
+  }
 }
 
+function injectGtagScript(): Promise<void> {
+  if (typeof document === 'undefined') return Promise.resolve();
+  const existing = document.querySelector<HTMLScriptElement>(
+    `script[src*="googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}"]`
+  );
+  if (existing) return Promise.resolve();
+  if (window.__gaScriptLoading) {
+    return new Promise((resolve) => {
+      const check = () => {
+        if (document.querySelector(`script[src*="googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}"]`)) {
+          resolve();
+        } else {
+          setTimeout(check, 50);
+        }
+      };
+      check();
+    });
+  }
+
+  window.__gaScriptLoading = true;
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+    script.onload = () => {
+      window.__gaScriptLoading = false;
+      resolve();
+    };
+    script.onerror = () => {
+      window.__gaScriptLoading = false;
+      reject(new Error('Failed to load Google Analytics'));
+    };
+    document.head.appendChild(script);
+  });
+}
+
+/** Attiva GA solo dopo consenso analitici: inject script + consent granted + pageview. */
+export async function loadGoogleAnalytics() {
+  if (typeof window === 'undefined') return;
+
+  ensureGtagStub();
+  try {
+    await injectGtagScript();
+  } catch {
+    return;
+  }
+
+  window.gtag?.('js', new Date());
+  window.gtag?.('consent', 'update', { analytics_storage: 'granted' });
+  window.gtag?.('config', GA_MEASUREMENT_ID, {
+    anonymize_ip: true,
+    send_page_view: !window.__gaPageviewSent,
+  });
+  window.__gaPageviewSent = true;
+}
+
+/** Revoca analytics: deny storage (se gtag già presente). */
 export function disableGoogleAnalytics() {
-  if (typeof window === 'undefined' || !window.gtag) return;
-  window.gtag('consent', 'update', { analytics_storage: 'denied' });
+  if (typeof window === 'undefined') return;
+  ensureGtagStub();
+  window.gtag?.('consent', 'update', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  });
+  window.__gaPageviewSent = false;
 }

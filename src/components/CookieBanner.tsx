@@ -3,11 +3,14 @@
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { X, Settings2, Shield } from 'lucide-react';
-import { getConsent, setConsent, type CookieConsent } from '@/lib/cookies';
+import { clearAnalyticsCookies, getConsent, setConsent, type CookieConsent } from '@/lib/cookies';
 import { linkTitle } from '@/lib/link-titles';
 
 function saveAndDispatch(consent: CookieConsent) {
   setConsent(consent);
+  if (!consent.analytics) {
+    clearAnalyticsCookies();
+  }
   window.dispatchEvent(new CustomEvent('cookie-consent-change', { detail: consent }));
 }
 
@@ -78,7 +81,7 @@ export default function CookieBanner() {
                     consenso, cookie funzionali (mappe e prenotazioni) e cookie analitici
                     (Google Analytics) per capire come viene usato il sito.
                     Puoi accettare, rifiutare o personalizzare le tue preferenze.{' '}
-                    <Link href="/cookie-policy" title={linkTitle('/cookie-policy')} className="link-inline">
+                    <Link href="/cookie-policy/" title={linkTitle('/cookie-policy')} className="link-inline">
                       Cookie Policy
                     </Link>
                   </p>
@@ -136,7 +139,7 @@ export default function CookieBanner() {
                 Scegli quali categorie di cookie autorizzare. I cookie tecnici sono sempre
                 attivi perch&eacute; necessari al funzionamento del sito.
                 Per maggiori informazioni consulta la{' '}
-                <Link href="/cookie-policy" title={linkTitle('/cookie-policy')} className="link-inline">
+                <Link href="/cookie-policy/" title={linkTitle('/cookie-policy')} className="link-inline">
                   Cookie Policy
                 </Link>.
               </p>
