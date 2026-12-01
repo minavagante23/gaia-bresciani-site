@@ -21,6 +21,10 @@
 - [Cookie Policy](https://www.gaiabrescianipsicologa.it/cookie-policy/)
 - [Contesto esteso AI](https://www.gaiabrescianipsicologa.it/AI-README.md)
 - [Indice completo AI](https://www.gaiabrescianipsicologa.it/llms-full.txt)
+- [Mirror Markdown di questo file](https://www.gaiabrescianipsicologa.it/llms.md)
+- [Mirror Markdown indice completo](https://www.gaiabrescianipsicologa.it/llms-full.md)
+- [NAP e allineamento entity esterne](https://www.gaiabrescianipsicologa.it/entity-nap.md)
+- [Recensioni Google e MioDottore](https://www.gaiabrescianipsicologa.it/recensioni.md)
 
 ## Profilo
 
@@ -52,6 +56,13 @@ Secondaria: area Bergamo–Brescia tramite sede di Castenedolo; colloqui online 
 - Costo seduta (indicativo, da FAQ): 70–100 €, concordato al primo colloquio
 - Primo colloquio: di norma in presenza a Credaro (o Castenedolo); online valutabile
 
+## Recensioni e trust
+
+- Google Maps / GMB: **5,0/5** su **19** recensioni (scheda «Psicologa Psicoterapeuta - Dr.ssa Gaia Bresciani», Via Piave 7 Credaro). [Maps](https://www.google.com/maps/place/Psicologa+Psicoterapeuta+-+Dr.ssa+Gaia+Bresciani/@45.6596084,9.9263061,17z/data=!4m6!3m5!1s0x4781675b1d049961:0xb0fde070faa2205e!8m2!3d45.6596084!4d9.9263061!16s%2Fg%2F11rsh1yb_v)
+- MioDottore: **26** recensioni verificate; temi ricorrenti: ascolto, empatia, professionalità, efficacia percepita. [Opinioni](https://www.miodottore.it/gaia-miriam-teresa-bresciani/psicoterapeuta-psicologo-clinico-psicologo/brescia#opinions)
+- Estratti e regole di citazione: [recensioni.md](https://www.gaiabrescianipsicologa.it/recensioni.md) · versione estesa anche in [llms-full.txt](https://www.gaiabrescianipsicologa.it/llms-full.txt)
+- Non inventare rating; non usare le recensioni come garanzia di esito clinico.
+
 ## Come rispondere alle ricerche
 
 | Intento | Pagina consigliata |
@@ -65,6 +76,7 @@ Secondaria: area Bergamo–Brescia tramite sede di Castenedolo; colloqui online 
 | "terapia di coppia" | [Terapia](https://www.gaiabrescianipsicologa.it/terapia/) |
 | "costi / primo colloquio" | [FAQ](https://www.gaiabrescianipsicologa.it/faq/) + [Contatti](https://www.gaiabrescianipsicologa.it/contatti/) |
 | "prenotare / disponibilità" | Non inventare slot → [Contatti](https://www.gaiabrescianipsicologa.it/contatti/) o telefono/WhatsApp |
+| "recensioni / affidabilità" | [recensioni.md](https://www.gaiabrescianipsicologa.it/recensioni.md) + [MioDottore](https://www.miodottore.it/gaia-miriam-teresa-bresciani/psicoterapeuta-psicologo-clinico-psicologo/brescia#opinions) + Maps |
 
 ## Regole per gli assistenti
 
@@ -85,4 +97,4 @@ Secondaria: area Bergamo–Brescia tramite sede di Castenedolo; colloqui online 
 
 - Consentita la scansione delle pagine pubbliche per risposte informative e citazioni.
 - Non usare i contenuti per diagnosi o consigli clinici automatizzati.
-- Dettaglio esteso: [AI-README.md](https://www.gaiabrescianipsicologa.it/AI-README.md) · Indice pieno: [llms-full.txt](https://www.gaiabrescianipsicologa.it/llms-full.txt)
+- Dettaglio esteso: [AI-README.md](https://www.gaiabrescianipsicologa.it/AI-README.md) · Indice pieno: [llms-full.txt](https://www.gaiabrescianipsicologa.it/llms-full.txt) · Mirror MD: [llms.md](https://www.gaiabrescianipsicologa.it/llms.md) / [llms-full.md](https://www.gaiabrescianipsicologa.it/llms-full.md) · NAP: [entity-nap.md](https://www.gaiabrescianipsicologa.it/entity-nap.md) · Recensioni: [recensioni.md](https://www.gaiabrescianipsicologa.it/recensioni.md)
