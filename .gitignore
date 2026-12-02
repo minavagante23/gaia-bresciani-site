@@ -31,3 +31,8 @@ next-env.d.ts
 
 # Vercel
 .vercel
+
+# Local Cursor / agent skill tooling (not part of the site)
+.agents/
+.taste-skill/
+skills-lock.json
