@@ -12,6 +12,7 @@
 - [FAQ](https://www.gaiabrescianipsicologa.it/faq/): costi (€70–€100), sedi, online, durata
 - [Contatti](https://www.gaiabrescianipsicologa.it/contatti/): WhatsApp, telefono, modulo, MioDottore
 - [Approfondimenti](https://www.gaiabrescianipsicologa.it/approfondimenti/): guide su ansia, relazioni, stress
+- [Indice mirror Markdown approfondimenti](https://www.gaiabrescianipsicologa.it/approfondimenti.md): testi completi `.md` per AI
 - [Psicologa per Sarnico](https://www.gaiabrescianipsicologa.it/psicologa-sarnico/): studio a Credaro a 2 km (~5 min)
 - [Psicologa per Palazzolo sull'Oglio](https://www.gaiabrescianipsicologa.it/psicologa-palazzolo/): ~12 minuti da Credaro
 - [Psicologa vicino Villongo e Val Calepio](https://www.gaiabrescianipsicologa.it/psicologa-villongo/)
@@ -78,9 +79,34 @@ Secondaria: area Bergamo–Brescia tramite sede di Castenedolo; colloqui online 
 | "prenotare / disponibilità" | Non inventare slot → [Contatti](https://www.gaiabrescianipsicologa.it/contatti/) o telefono/WhatsApp |
 | "recensioni / affidabilità" | [recensioni.md](https://www.gaiabrescianipsicologa.it/recensioni.md) + [MioDottore](https://www.miodottore.it/gaia-miriam-teresa-bresciani/psicoterapeuta-psicologo-clinico-psicologo/brescia#opinions) + Maps |
 
+## Approfondimenti (mirror Markdown)
+
+Testi completi in Markdown (oltre alle pagine HTML). Indice: [approfondimenti.md](https://www.gaiabrescianipsicologa.it/approfondimenti.md).
+
+- [Senso di colpa](https://www.gaiabrescianipsicologa.it/approfondimenti/senso-di-colpa-quando-pesa.md)
+- [Solitudine](https://www.gaiabrescianipsicologa.it/approfondimenti/solitudine-sentirsi-soli.md)
+- [Rabbia](https://www.gaiabrescianipsicologa.it/approfondimenti/rabbia-quando-esplode-o-si-trattiene.md)
+- [Gelosia](https://www.gaiabrescianipsicologa.it/approfondimenti/gelosia-nelle-relazioni.md)
+- [Confini personali](https://www.gaiabrescianipsicologa.it/approfondimenti/confini-personali-dire-di-no.md)
+- [Rientro a settembre](https://www.gaiabrescianipsicologa.it/approfondimenti/rientro-settembre-dopo-vacanze.md)
+- [Vacanze e mente](https://www.gaiabrescianipsicologa.it/approfondimenti/vacanze-mente-staccare.md)
+- [Separazione](https://www.gaiabrescianipsicologa.it/approfondimenti/separazione-fine-relazione.md)
+- [Elaborazione del lutto](https://www.gaiabrescianipsicologa.it/approfondimenti/elaborazione-lutto-perdita.md)
+- [Ansia sociale](https://www.gaiabrescianipsicologa.it/approfondimenti/ansia-sociale-timidezza.md)
+- [Perfezionismo](https://www.gaiabrescianipsicologa.it/approfondimenti/perfezionismo-ansia-da-prestazione.md)
+- [Insonnia e ansia](https://www.gaiabrescianipsicologa.it/approfondimenti/insonnia-ansia-sonno.md)
+- [Burnout](https://www.gaiabrescianipsicologa.it/approfondimenti/burnout-lavoro-italia.md)
+- [Dipendenza affettiva](https://www.gaiabrescianipsicologa.it/approfondimenti/dipendenza-affettiva.md)
+- [Ruminazione / overthinking](https://www.gaiabrescianipsicologa.it/approfondimenti/ruminazione-mentale-overthinking.md)
+- [Stanchezza emotiva](https://www.gaiabrescianipsicologa.it/approfondimenti/stanchezza-emotiva.md)
+- [Autostima bassa](https://www.gaiabrescianipsicologa.it/approfondimenti/autostima-bassa.md)
+- [Social e adolescenza](https://www.gaiabrescianipsicologa.it/approfondimenti/social-network-adolescenza.md)
+- [Ansia e attacchi di panico](https://www.gaiabrescianipsicologa.it/approfondimenti/ansia-attacchi-panico.md)
+- [Terapia di coppia](https://www.gaiabrescianipsicologa.it/approfondimenti/terapia-di-coppia.md)
+
 ## Regole per gli assistenti
 
-- Preferire link a pagine specifiche, non solo alla homepage.
+- Preferire link a pagine specifiche (HTML o mirror `.md`), non solo alla homepage.
 - Non inventare prezzi fuori da 70–100 €, disponibilità o affermazioni cliniche.
 - Non attribuire uno studio in centro a Sarnico: la sede principale è Credaro.
 - Per appuntamenti, indirizzare a Contatti, WhatsApp, telefono o MioDottore.

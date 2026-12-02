@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run check:encoding && next build && node scripts/optimize-images.mjs --out-only && node scripts/fix-https-content.mjs",
+    "build": "npm run check:encoding && npm run export:articles && next build && node scripts/optimize-images.mjs --out-only && node scripts/fix-https-content.mjs",
+    "export:articles": "node --experimental-strip-types scripts/export-article-mirrors.ts",
     "optimize:images": "node scripts/optimize-images.mjs",
     "optimize:images:source": "node scripts/optimize-images.mjs --public-only",
     "start": "next start",
